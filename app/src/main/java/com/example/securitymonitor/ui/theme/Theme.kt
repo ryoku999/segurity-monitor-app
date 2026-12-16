@@ -1,57 +1,53 @@
 package com.example.securitymonitor.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val Light = lightColorScheme(
+    primary = Color(0xFF163550),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFDAE9F6),
+    onPrimaryContainer = Color(0xFF112C43),
+    secondary = Color(0xFF426580),
+    secondaryContainer = Color(0xFFDEEAF3),
+    onSecondaryContainer = Color(0xFF223D51),
+    background = Color(0xFFF2F6FA),
+    surface = Color(0xFFFAFCFF),
+    onSurface = Color(0xFF142536),
+    onSurfaceVariant = Color(0xFF42566A),
+    surfaceVariant = Color(0xFFDDE7EF),
+    outline = Color(0xFF6D8092),
+    outlineVariant = Color(0xFFCBD8E3)
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val Dark = darkColorScheme(
+    primary = Color(0xFFA8CDF0),
+    onPrimary = Color(0xFF163550),
+    primaryContainer = Color(0xFF234764),
+    onPrimaryContainer = Color(0xFFDBEEFF),
+    secondary = Color(0xFFAAC7DE),
+    secondaryContainer = Color(0xFF2C485C),
+    onSecondaryContainer = Color(0xFFD7E8F5),
+    background = Color(0xFF101B25),
+    surface = Color(0xFF172531),
+    onSurface = Color(0xFFE3EDF5),
+    onSurfaceVariant = Color(0xFFB7C9D8),
+    surfaceVariant = Color(0xFF293C4C),
+    outline = Color(0xFF92A6B7),
+    outlineVariant = Color(0xFF405466)
 )
 
 @Composable
 fun SecurityMonitorTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) Dark else Light,
         typography = Typography,
         content = content
     )
